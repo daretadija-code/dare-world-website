@@ -1,7 +1,7 @@
 # Dare World — Official Website & Automated Publishing System
 
 **Author:** Darko Tadić  
-**Platform:** WordPress.com Free (`https://dareworld.wordpress.com`)  
+**Platform:** WordPress.com Free (`https://dareworld0.wordpress.com`)  
 **Official Languages:** Srpski (latinica) & English (+ 58 free Google Translate languages)  
 **Accessibility:** NVDA, JAWS, TalkBack & keyboard-only friendly
 

@@ -26,6 +26,7 @@ from render_content import (  # noqa: E402
 )
 from sync_site import build_media_map, find_new_releases  # noqa: E402
 from wp_oauth_helper import build_authorize_url, extract_code_from_input  # noqa: E402
+from wp_oauth_gui import is_localhost_redirect  # noqa: E402
 
 
 class DareWorldPipelineTests(unittest.TestCase):
@@ -176,6 +177,8 @@ class DareWorldPipelineTests(unittest.TestCase):
             "abc123XYZ",
         )
         self.assertEqual(extract_code_from_input("abc123XYZ"), "abc123XYZ")
+        self.assertEqual(is_localhost_redirect("http://localhost:8765/callback"), (True, "127.0.0.1", 8765, "/callback"))
+        self.assertEqual(is_localhost_redirect("https://github.com/daretadija-code/dare-world-website")[0], False)
 
 
 if __name__ == "__main__":

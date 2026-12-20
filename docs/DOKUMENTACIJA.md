@@ -1,7 +1,7 @@
 # Dare World — Zvanična dokumentacija (prilagođena za NVDA korisnike)
 
 Autor i vlasnik projekta: **Darko Tadić**  
-Platforma: **WordPress.com Free** (`dareworld.wordpress.com`)  
+Platforma: **WordPress.com Free** (`dareworld0.wordpress.com`)  
 Izvorni kod i automatizacija: **GitHub** (`https://github.com/daretadija-code/dare-world-website`)  
 Zvanični jezici: **Srpski (latinica)** i **English** (uz besplatno prevođenje na 58 dodatnih jezika)
 
