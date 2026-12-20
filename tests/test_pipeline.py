@@ -25,6 +25,7 @@ from render_content import (  # noqa: E402
     render_release_post,
 )
 from sync_site import build_media_map, find_new_releases  # noqa: E402
+from wp_oauth_helper import build_authorize_url, extract_code_from_input  # noqa: E402
 
 
 class DareWorldPipelineTests(unittest.TestCase):
@@ -159,6 +160,22 @@ class DareWorldPipelineTests(unittest.TestCase):
             self.assertTrue(img_path.exists(), f"Missing image file for {key}: {img_path}")
             self.assertTrue(meta["alt"].get("sr"), f"Missing SR alt text for {key}")
             self.assertTrue(meta["alt"].get("en"), f"Missing EN alt text for {key}")
+
+    def test_oauth2_authorize_url_and_code_extraction(self) -> None:
+        url = build_authorize_url(
+            client_id="12345",
+            redirect_uri="https://dareworld.wordpress.com",
+            blog="dareworld.wordpress.com",
+        )
+        self.assertTrue(url.startswith("https://public-api.wordpress.com/oauth2/authorize?"))
+        self.assertIn("client_id=12345", url)
+        self.assertIn("response_type=code", url)
+        self.assertIn("redirect_uri=https%3A%2F%2Fdareworld.wordpress.com", url)
+        self.assertEqual(
+            extract_code_from_input("https://dareworld.wordpress.com/?code=abc123XYZ&state=1"),
+            "abc123XYZ",
+        )
+        self.assertEqual(extract_code_from_input("abc123XYZ"), "abc123XYZ")
 
 
 if __name__ == "__main__":

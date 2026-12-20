@@ -67,6 +67,16 @@ class WordPressClient:
 
     def find_by_slug(self, slug: str, post_type: str = "page") -> dict[str, Any] | None:
         encoded_site = urllib.parse.quote(self.site)
+        # WordPress.com v1.1 /posts/slug:{slug} may omit drafts; search with status=any first.
+        query = urllib.parse.urlencode({"type": post_type, "status": "any", "number": 100})
+        try:
+            listing = self._request("GET", f"/sites/{encoded_site}/posts?{query}")
+            for post in listing.get("posts", []):
+                if post.get("slug") == slug and post.get("type") == post_type:
+                    return post
+        except RuntimeError:
+            pass
+
         encoded_slug = urllib.parse.quote(slug)
         try:
             post = self._request("GET", f"/sites/{encoded_site}/posts/slug:{encoded_slug}")
