@@ -23,19 +23,22 @@ from wordpress_client import WordPressClient
 
 OAUTH_AUTHORIZE_URL = "https://public-api.wordpress.com/oauth2/authorize"
 OAUTH_TOKEN_URL = "https://public-api.wordpress.com/oauth2/token"
-DEFAULT_REDIRECT_URI = "https://github.com/daretadija-code/dare-world-website"
+DEFAULT_REDIRECT_URI = "http://localhost:8765/callback"
 
 
 def build_authorize_url(
     client_id: str,
     redirect_uri: str = DEFAULT_REDIRECT_URI,
     blog: str | None = None,
+    state: str | None = None,
 ) -> str:
     params: dict[str, str] = {
         "client_id": client_id.strip(),
         "redirect_uri": redirect_uri.strip(),
         "response_type": "code",
     }
+    if state:
+        params["state"] = state.strip()
     if blog:
         params["blog"] = blog.strip()
     return f"{OAUTH_AUTHORIZE_URL}?{urllib.parse.urlencode(params)}"

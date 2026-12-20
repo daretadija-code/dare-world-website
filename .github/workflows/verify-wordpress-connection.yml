@@ -1,0 +1,34 @@
+name: Verify WordPress.com API Connection
+
+on:
+  workflow_dispatch:
+
+jobs:
+  verify-wp:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Preuzmi kod repozitorijuma
+        uses: actions/checkout@v4
+
+      - name: Podesi Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Pokreni Python testove
+        run: python -m unittest discover -s tests -v
+
+      - name: Proveri stvarnu WordPress.com OAuth2 autentifikaciju
+        env:
+          WP_SITE: ${{ secrets.WP_SITE }}
+          WP_ACCESS_TOKEN: ${{ secrets.WP_ACCESS_TOKEN }}
+        run: |
+          if [ -z "$WP_SITE" ]; then
+            echo "::error::Nedostaje GitHub Secret WP_SITE."
+            exit 1
+          fi
+          if [ -z "$WP_ACCESS_TOKEN" ]; then
+            echo "::error::Nedostaje GitHub Secret WP_ACCESS_TOKEN. OAuth2 autorizacija još nije završena."
+            exit 1
+          fi
+          python scripts/sync_site.py --test-wp

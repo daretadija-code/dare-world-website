@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import html
 import http.server
+import secrets
 import urllib.parse
 from typing import Any
 
@@ -184,6 +185,11 @@ class OAuthWebHandler(http.server.BaseHTTPRequestHandler):
             if not codes or not codes[0]:
                 self._send_html(render_home_form("Parametar code nije pronađen u odgovoru."), status=400)
                 return
+            expected_state = SESSION.get("state", "")
+            returned_state = (qs.get("state", [""])[0]).strip()
+            if expected_state and returned_state != expected_state:
+                self._send_html(render_home_form("Bezbednosna provera (state) se ne poklapa. Pokušajte ponovo."), status=400)
+                return
             self._send_html(complete_token_exchange(codes[0].strip()))
             return
         self.send_response(404)
@@ -204,12 +210,18 @@ class OAuthWebHandler(http.server.BaseHTTPRequestHandler):
                 self._send_html(render_home_form("Sva polja su obavezna."), status=400)
                 return
 
+            state_token = secrets.token_urlsafe(16)
             SESSION["site"] = site
             SESSION["redirect_uri"] = redirect_uri
             SESSION["client_id"] = client_id
             SESSION["client_secret"] = client_secret
+            SESSION["state"] = state_token
 
-            auth_url = build_authorize_url(client_id=client_id, redirect_uri=redirect_uri, blog=site)
+            auth_url = build_authorize_url(
+                client_id=client_id,
+                redirect_uri=redirect_uri,
+                state=state_token,
+            )
             parsed_redir = urllib.parse.urlparse(redirect_uri)
             if parsed_redir.scheme == "http" and parsed_redir.hostname in ("localhost", "127.0.0.1") and (parsed_redir.port or 80) == PORT:
                 self.send_response(302)
