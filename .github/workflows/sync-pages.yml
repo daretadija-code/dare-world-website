@@ -1,0 +1,47 @@
+name: Sync Core Pages to WordPress
+
+on:
+  workflow_dispatch:
+    inputs:
+      page_status:
+        description: "Status stranica na WordPressu (draft = nacrt za pregled, publish = javno objavljeno)"
+        required: true
+        default: "draft"
+        type: choice
+        options:
+          - draft
+          - publish
+
+permissions:
+  contents: write
+
+jobs:
+  sync-pages:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Preuzmi kod repozitorijuma
+        uses: actions/checkout@v4
+
+      - name: Podesi Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Sinhronizuj slike i stranice na WordPress.com
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          WP_SITE: ${{ secrets.WP_SITE }}
+          WP_ACCESS_TOKEN: ${{ secrets.WP_ACCESS_TOKEN }}
+        run: |
+          python scripts/sync_site.py --test-wp
+          python scripts/sync_site.py --sync-media --sync-pages --page-status "${{ github.event.inputs.page_status }}"
+
+      - name: Sačuvaj ažurirano stanje medija
+        run: |
+          if [ -n "$(git status --porcelain state/published_releases.json)" ]; then
+            git config user.name "dare-world-bot"
+            git config user.email "actions@users.noreply.github.com"
+            git add state/published_releases.json
+            git commit -m "chore: update uploaded WordPress media state"
+            git push
+          fi

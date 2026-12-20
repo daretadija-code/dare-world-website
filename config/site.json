@@ -1,0 +1,80 @@
+{
+  "site_name": "Dare World",
+  "author": "Darko Tadić",
+  "wordpress_site": "dareworld.wordpress.com",
+  "wordpress_url": "https://dareworld.wordpress.com",
+  "github_owner": "daretadija-code",
+  "website_repo": "daretadija-code/dare-world-website",
+  "default_publish_mode": "draft",
+  "official_languages": ["sr", "en"],
+  "tagline": {
+    "sr": "Softver, aplikacije i digitalni projekti Darka Tadića.",
+    "en": "Software, applications and digital projects by Darko Tadić."
+  },
+  "brand_colors": {
+    "background_dark": "#0A1628",
+    "primary_blue": "#0E2A5C",
+    "accent_cyan": "#38BDF8",
+    "accent_amber": "#F59E0B",
+    "text_light": "#F8FAFC",
+    "text_dark": "#0F172A"
+  },
+  "categories": [
+    {
+      "slug": "windows-aplikacije",
+      "name": {
+        "sr": "Windows aplikacije",
+        "en": "Windows Applications"
+      }
+    },
+    {
+      "slug": "android-aplikacije",
+      "name": {
+        "sr": "Android aplikacije",
+        "en": "Android Applications"
+      }
+    },
+    {
+      "slug": "audio-i-radio",
+      "name": {
+        "sr": "Audio i radio",
+        "en": "Audio & Radio"
+      }
+    },
+    {
+      "slug": "video-i-multimedija",
+      "name": {
+        "sr": "Video i multimedija",
+        "en": "Video & Multimedia"
+      }
+    },
+    {
+      "slug": "pristupacni-softver",
+      "name": {
+        "sr": "Pristupačni softver",
+        "en": "Accessible Software"
+      }
+    },
+    {
+      "slug": "otvoreni-kod",
+      "name": {
+        "sr": "Otvoreni kod",
+        "en": "Open Source"
+      }
+    },
+    {
+      "slug": "izdanja-sr",
+      "name": {
+        "sr": "Izdanja (Srpski)",
+        "en": "Releases (Serbian)"
+      }
+    },
+    {
+      "slug": "releases-en",
+      "name": {
+        "sr": "Izdanja (English)",
+        "en": "Releases (English)"
+      }
+    }
+  ]
+}

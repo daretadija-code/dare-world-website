@@ -1,0 +1,215 @@
+{
+  "projects": [
+    {
+      "id": "dare-world-radio",
+      "name": "Dare World Radio",
+      "slug": {
+        "sr": "dare-world-radio",
+        "en": "en-dare-world-radio"
+      },
+      "status": "active",
+      "license": "GNU GPL-3.0-only",
+      "categories": [
+        "windows-aplikacije",
+        "android-aplikacije",
+        "audio-i-radio",
+        "pristupacni-softver",
+        "otvoreni-kod"
+      ],
+      "short_description": {
+        "sr": "Besplatni internet radio-plejer sa preko 63.000 proverenih radio-stanica iz celog sveta, namenjen svim korisnicima — uključujući slepe i slabovide osobe.",
+        "en": "Free internet radio player with over 63,000 verified live radio stations worldwide, built for every listener — including blind and low-vision users."
+      },
+      "long_description": {
+        "sr": "Dare World Radio je brz, pouzdan i potpuno besplatan internet radio-plejer otvorenog koda, bez reklama i bez praćenja korisnika. Osmišljen je za sve ljubitelje radija, a istovremeno donosi vrhunsku pristupačnost za slepe i slabovide korisnike uz NVDA, JAWS, Google TalkBack, režim visokog kontrasta i potpunu navigaciju tastaturom. Poseduje katalog od preko 63.000 stanica iz više od 230 država (uključujući detaljan EX-YU katalog), snimanje i zakazano snimanje emisija (MP3, AAC, OGG, WAV), 10-pojasni ekvilajzer, tajmer za spavanje, radio alarm i podršku za više od 20 jezika.",
+        "en": "Dare World Radio is a fast, reliable, and completely free open-source internet radio player with no ads and no user tracking. Built for all radio listeners, it also provides first-class accessibility for blind and low-vision users with NVDA, JAWS, Google TalkBack, high-contrast mode, and full keyboard navigation. It features a catalog of over 63,000 stations across 230+ countries, live and scheduled recording (MP3, AAC, OGG, WAV), a 10-band equalizer, sleep timer, radio alarm, and support for 20+ languages."
+      },
+      "featured_image": "dare-world-radio-promo.png",
+      "icon_image": "dare-world-radio-icon.png",
+      "privacy_policy_url": "https://github.com/daretadija-code/dare-world-radio-privacy",
+      "platforms": [
+        {
+          "id": "windows",
+          "label": {
+            "sr": "Windows (x64)",
+            "en": "Windows (x64)"
+          },
+          "repo": "daretadija-code/dare-world-radio",
+          "monitor_releases": true,
+          "asset_patterns": [
+            {
+              "role": "setup",
+              "label": {
+                "sr": "Windows instalacija (Setup EXE)",
+                "en": "Windows Installer (Setup EXE)"
+              },
+              "regex": "(?i)setup.*\\.exe$"
+            },
+            {
+              "role": "portable",
+              "label": {
+                "sr": "Windows prenosiva verzija (Portable ZIP)",
+                "en": "Windows Portable (ZIP)"
+              },
+              "regex": "(?i)portable.*\\.zip$"
+            },
+            {
+              "role": "checksums",
+              "label": {
+                "sr": "SHA-256 kontrolni zbirovi",
+                "en": "SHA-256 Checksums"
+              },
+              "regex": "(?i)sha256.*\\.txt$"
+            }
+          ]
+        },
+        {
+          "id": "android",
+          "label": {
+            "sr": "Android (8.0+)",
+            "en": "Android (8.0+)"
+          },
+          "repo": "daretadija-code/dare-world-radio-android",
+          "monitor_releases": true,
+          "asset_patterns": [
+            {
+              "role": "apk",
+              "label": {
+                "sr": "Android instalacioni paket (APK)",
+                "en": "Android Package (APK)"
+              },
+              "regex": "(?i)\\.apk$"
+            },
+            {
+              "role": "checksums",
+              "label": {
+                "sr": "SHA-256 kontrolni zbirovi",
+                "en": "SHA-256 Checksums"
+              },
+              "regex": "(?i)sha256.*\\.txt$"
+            }
+          ]
+        },
+        {
+          "id": "ios",
+          "label": {
+            "sr": "iOS",
+            "en": "iOS"
+          },
+          "repo": "daretadija-code/dare-world-radio-ios",
+          "monitor_releases": true,
+          "asset_patterns": [
+            {
+              "role": "ipa",
+              "label": {
+                "sr": "iOS paket (IPA)",
+                "en": "iOS Package (IPA)"
+              },
+              "regex": "(?i)\\.ipa$"
+            }
+          ]
+        },
+        {
+          "id": "macos",
+          "label": {
+            "sr": "macOS",
+            "en": "macOS"
+          },
+          "repo": "daretadija-code/dare-world-radio-macos",
+          "monitor_releases": true,
+          "asset_patterns": [
+            {
+              "role": "dmg",
+              "label": {
+                "sr": "macOS instalacija (DMG / PKG)",
+                "en": "macOS Installer (DMG / PKG)"
+              },
+              "regex": "(?i)\\.(dmg|pkg|zip)$"
+            }
+          ]
+        },
+        {
+          "id": "linux",
+          "label": {
+            "sr": "Linux",
+            "en": "Linux"
+          },
+          "repo": "daretadija-code/dare-world-radio-linux",
+          "monitor_releases": true,
+          "asset_patterns": [
+            {
+              "role": "linux_pkg",
+              "label": {
+                "sr": "Linux paket (AppImage / DEB / tar.gz)",
+                "en": "Linux Package (AppImage / DEB / tar.gz)"
+              },
+              "regex": "(?i)\\.(appimage|deb|rpm|tar\\.gz)$"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dare-video-editor",
+      "name": "Dare Video Editor",
+      "slug": {
+        "sr": "dare-video-editor",
+        "en": "en-dare-video-editor"
+      },
+      "status": "planned",
+      "license": "Biće objavljeno uz prvo izdanje / To be announced with first release",
+      "categories": [
+        "windows-aplikacije",
+        "video-i-multimedija",
+        "pristupacni-softver"
+      ],
+      "short_description": {
+        "sr": "Aplikacija za obradu video-zapisa iz Dare World ekosistema — projekat je trenutno u pripremi. Čim prvo stabilno izdanje bude objavljeno na GitHubu, linkovi za preuzimanje će se automatski pojaviti ovde.",
+        "en": "Video editing application from the Dare World ecosystem — currently in preparation. As soon as the first stable release is published on GitHub, download links will appear here automatically."
+      },
+      "long_description": {
+        "sr": "Dare Video Editor je najavljeni softverski projekat Darka Tadića namenjen obradi video-zapisa. Repozitorijum https://github.com/daretadija-code/dare-video-editor je povezan sa sistemom za automatsko praćenje izdanja. Dok prvo javno i stabilno izdanje ne bude zvanično objavljeno na GitHubu, verzije i linkovi za preuzimanje nisu dostupni.",
+        "en": "Dare Video Editor is an upcoming software project by Darko Tadić for video editing. The repository https://github.com/daretadija-code/dare-video-editor is connected to the automated release monitoring system. Until the first public stable release is officially published on GitHub, version numbers and download links are not yet available."
+      },
+      "featured_image": "dare-video-editor-banner.png",
+      "icon_image": "dare-video-editor-banner.png",
+      "platforms": [
+        {
+          "id": "windows",
+          "label": {
+            "sr": "Windows",
+            "en": "Windows"
+          },
+          "repo": "daretadija-code/dare-video-editor",
+          "monitor_releases": true,
+          "asset_patterns": [
+            {
+              "role": "setup",
+              "label": {
+                "sr": "Windows instalacija (Setup EXE)",
+                "en": "Windows Installer (Setup EXE)"
+              },
+              "regex": "(?i)(setup|installer).*\\.(exe|msi)$"
+            },
+            {
+              "role": "portable",
+              "label": {
+                "sr": "Prenosiva verzija (ZIP)",
+                "en": "Portable Archive (ZIP)"
+              },
+              "regex": "(?i)\\.zip$"
+            },
+            {
+              "role": "checksums",
+              "label": {
+                "sr": "SHA-256 kontrolni zbirovi",
+                "en": "SHA-256 Checksums"
+              },
+              "regex": "(?i)sha256.*\\.txt$"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

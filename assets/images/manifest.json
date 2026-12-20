@@ -1,0 +1,58 @@
+{
+  "images": {
+    "dare-world-brand-banner.png": {
+      "file": "assets/images/dare-world-brand-banner.jpg",
+      "title": "Dare World — Zvanični baner",
+      "source": "generated",
+      "alt": {
+        "sr": "Zvanični baner Dare World sa tamnoplavom pozadinom, svetloplavim linijama globusa i natpisom Dare World — Softver, aplikacije i digitalni projekti Darka Tadića",
+        "en": "Official Dare World banner on a deep midnight blue background with glowing cyan globe lines and the title Dare World — Software, applications and digital projects by Darko Tadić"
+      }
+    },
+    "dare-world-radio-icon.png": {
+      "file": "assets/images/dare-world-radio-icon.png",
+      "title": "Dare World Radio — Ikonica aplikacije",
+      "source": "Dare World Radio – Google Play prodavnica/02 – Ikonica i promotivne slike/ikonica_512x512.png",
+      "alt": {
+        "sr": "Zvanična ikonica aplikacije Dare World Radio: radio-toranj sa zlatnim signalom i plavim radio-talasima preko globusa na tamnoplavoj pozadini",
+        "en": "Official Dare World Radio application icon: a radio tower with a golden signal beacon and blue radio waves over a globe on a dark blue background"
+      }
+    },
+    "dare-world-radio-promo.png": {
+      "file": "assets/images/dare-world-radio-promo.png",
+      "title": "Dare World Radio — Promotivni baner",
+      "source": "Dare World Radio – Google Play prodavnica/02 – Ikonica i promotivne slike/promotivna_slika_1024x500.png",
+      "alt": {
+        "sr": "Promotivni baner za Dare World Radio sa ikonicom aplikacije i natpisom preko 63.000 radio-stanica širom sveta, snimanje, 10-pojasni ekvilajzer, 20 jezika, pristupačnost i otvoreni kod",
+        "en": "Promotional banner for Dare World Radio featuring the app icon and highlights: 63,000+ live radio stations worldwide, recording, 10-band equalizer, 20 languages, TalkBack accessible, free and open source"
+      }
+    },
+    "dare-world-radio-windows-screen.png": {
+      "file": "assets/images/dare-world-radio-windows-screen.png",
+      "title": "Dare World Radio — Glavni ekran (Windows)",
+      "source": "_Backups/Nemoviz_Archive_Pre_Clean_3.8.4/Vizuelna prezentacija 3.8.4/Skrinšotovi Windows/02-windows-glavni-ekran-tamna.png",
+      "alt": {
+        "sr": "Snimak glavnog ekrana aplikacije Dare World Radio za Windows u tamnoj temi sa listom radio-stanica i kontrolama plejera",
+        "en": "Screenshot of the Dare World Radio main window on Windows in dark theme showing the radio station list and player controls"
+      }
+    },
+    "dare-world-radio-android-screen.png": {
+      "file": "assets/images/dare-world-radio-android-screen.png",
+      "title": "Dare World Radio — Katalog stanica (Android)",
+      "source": "Dare World Radio – Google Play prodavnica/03 – Snimci ekrana/01_katalog_stanica.png",
+      "alt": {
+        "sr": "Snimak ekrana kataloga radio-stanica u aplikaciji Dare World Radio za Android",
+        "en": "Screenshot of the radio station catalog in Dare World Radio for Android"
+      }
+    },
+    "dare-video-editor-banner.png": {
+      "file": "assets/images/dare-video-editor-banner.jpg",
+      "title": "Dare Video Editor — Najavni baner",
+      "source": "generated",
+      "alt": {
+        "sr": "Najavni baner za Dare Video Editor sa modernom ikonom filmskog kadra i vremenske linije na tamnoplavoj pozadini i oznakom Coming Soon",
+        "en": "Preview banner for Dare Video Editor featuring a minimalist film frame and video timeline icon on a deep midnight blue background with a Coming Soon label"
+      }
+    }
+  }
+}

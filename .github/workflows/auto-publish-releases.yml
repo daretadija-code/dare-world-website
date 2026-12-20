@@ -1,0 +1,66 @@
+name: Auto-Publish GitHub Releases to WordPress
+
+on:
+  schedule:
+    # Proverava nova stabilna izdanja na svakih 6 sati
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+    inputs:
+      publish_mode:
+        description: "Režim objavljivanja (draft = režim odobravanja, publish = automatsko objavljivanje)"
+        required: false
+        default: "draft"
+        type: choice
+        options:
+          - draft
+          - publish
+      update_pages:
+        description: "Ažuriraj i glavne stranice (Početna, Aplikacije, Dare World Radio...) nakon novog izdanja"
+        required: false
+        default: true
+        type: boolean
+
+permissions:
+  contents: write
+
+jobs:
+  sync-releases:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Preuzmi kod repozitorijuma
+        uses: actions/checkout@v4
+
+      - name: Podesi Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Pokreni testove pre sinhronizacije
+        run: python -m unittest discover -s tests -v
+
+      - name: Sinhronizuj nova stabilna izdanja na WordPress.com
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          WP_SITE: ${{ secrets.WP_SITE }}
+          WP_ACCESS_TOKEN: ${{ secrets.WP_ACCESS_TOKEN }}
+          WP_PUBLISH_MODE: ${{ github.event.inputs.publish_mode || vars.WP_PUBLISH_MODE || 'draft' }}
+        run: |
+          if [ -z "$WP_ACCESS_TOKEN" ] || [ -z "$WP_SITE" ]; then
+            echo "WP_SITE ili WP_ACCESS_TOKEN nisu podešeni u GitHub Secrets. Pokrećem bezbedan dry-run."
+            python scripts/sync_site.py --dry-run
+            exit 0
+          fi
+          python scripts/sync_site.py --sync-media --sync-releases --publish-mode "$WP_PUBLISH_MODE"
+          if [ "${{ github.event.inputs.update_pages }}" = "true" ]; then
+            python scripts/sync_site.py --sync-pages --page-status "$WP_PUBLISH_MODE"
+          fi
+
+      - name: Sačuvaj evidenciju objavljenih izdanja (zaštita od duplih objava)
+        run: |
+          if [ -n "$(git status --porcelain state/published_releases.json)" ]; then
+            git config user.name "dare-world-bot"
+            git config user.email "actions@users.noreply.github.com"
+            git add state/published_releases.json
+            git commit -m "chore: update published releases state"
+            git push
+          fi

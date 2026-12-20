@@ -1,0 +1,56 @@
+{
+  "page_title": {
+    "sr": "Pridruži se Dare World zajednici",
+    "en": "Join the Dare World Community"
+  },
+  "communities": [
+    {
+      "id": "telegram",
+      "platform": "Telegram",
+      "icon_symbol": "✈️",
+      "badge_color": "#229ED9",
+      "name": "Dare World Radio – Telegram zajednica",
+      "url": "https://t.me/+ytDHHPW48pRjMThk",
+      "description": {
+        "sr": "Pridružite se našoj Telegram zajednici. Pratite najnovije informacije, ažuriranja, nove verzije aplikacija i razgovarajte sa drugim korisnicima.",
+        "en": "Join our Telegram community. Follow the latest news, updates, new application releases and connect with other users."
+      },
+      "cta": {
+        "sr": "Otvori Telegram zajednicu (otvara se u novoj kartici)",
+        "en": "Open Telegram Community (opens in a new tab)"
+      }
+    },
+    {
+      "id": "whatsapp",
+      "platform": "WhatsApp",
+      "icon_symbol": "💬",
+      "badge_color": "#25D366",
+      "name": "Dare World Radio – WhatsApp zajednica",
+      "url": "https://chat.whatsapp.com/FrdnigqhG9f3KFZfP42CTi",
+      "description": {
+        "sr": "Pridružite se našoj WhatsApp grupi i budite u toku sa novostima, izdanjima i razvojem Dare World projekata.",
+        "en": "Join our WhatsApp community and stay up to date with news, releases and the development of Dare World projects."
+      },
+      "cta": {
+        "sr": "Otvori WhatsApp zajednicu (otvara se u novoj kartici)",
+        "en": "Open WhatsApp Community (opens in a new tab)"
+      }
+    },
+    {
+      "id": "facebook",
+      "platform": "Facebook",
+      "icon_symbol": "👥",
+      "badge_color": "#1877F2",
+      "name": "Dare World Radio – Facebook grupa",
+      "url": "https://www.facebook.com/share/g/1EkUswK9zD/",
+      "description": {
+        "sr": "Pridružite se našoj Facebook grupi, podelite iskustva, postavite pitanja i razgovarajte o našim aplikacijama i projektima.",
+        "en": "Join our Facebook group, share your experience, ask questions and discuss our applications and projects."
+      },
+      "cta": {
+        "sr": "Otvori Facebook grupu (otvara se u novoj kartici)",
+        "en": "Open Facebook Group (opens in a new tab)"
+      }
+    }
+  ]
+}
