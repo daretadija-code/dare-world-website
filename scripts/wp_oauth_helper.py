@@ -23,7 +23,7 @@ from wordpress_client import WordPressClient
 
 OAUTH_AUTHORIZE_URL = "https://public-api.wordpress.com/oauth2/authorize"
 OAUTH_TOKEN_URL = "https://public-api.wordpress.com/oauth2/token"
-DEFAULT_REDIRECT_URI = "http://localhost:8765/callback"
+DEFAULT_REDIRECT_URI = "https://github.com/daretadija-code/dare-world-website"
 
 
 def build_authorize_url(
