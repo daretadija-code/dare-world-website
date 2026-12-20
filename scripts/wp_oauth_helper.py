@@ -23,7 +23,7 @@ from wordpress_client import WordPressClient
 
 OAUTH_AUTHORIZE_URL = "https://public-api.wordpress.com/oauth2/authorize"
 OAUTH_TOKEN_URL = "https://public-api.wordpress.com/oauth2/token"
-DEFAULT_REDIRECT_URI = "https://dareworld.wordpress.com"
+DEFAULT_REDIRECT_URI = "http://localhost:8765/callback"
 
 
 def build_authorize_url(
@@ -100,7 +100,7 @@ def save_to_github_secrets(repo: str, wp_site: str, access_token: str) -> None:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Dare World — WordPress.com OAuth2 Helper")
-    parser.add_argument("--site", default="dareworld.wordpress.com", help="WordPress.com site host (e.g. dareworld.wordpress.com)")
+    parser.add_argument("--site", default="dareworld0.wordpress.com", help="WordPress.com site host (e.g. dareworld0.wordpress.com)")
     parser.add_argument("--redirect-uri", default=DEFAULT_REDIRECT_URI, help="Exact Redirect URI configured in developer.wordpress.com/apps")
     parser.add_argument("--repo", default="daretadija-code/dare-world-website", help="GitHub repository for saving secrets")
     parser.add_argument("--save-gh-secrets", action="store_true", help="Save WP_SITE and WP_ACCESS_TOKEN directly to GitHub Secrets via gh CLI")
