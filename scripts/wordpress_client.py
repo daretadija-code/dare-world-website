@@ -26,7 +26,7 @@ class WordPressClient:
         self.site = (site or os.environ.get("WP_SITE", "")).strip()
         self.access_token = (access_token or os.environ.get("WP_ACCESS_TOKEN", "")).strip()
         if not self.site:
-            raise ValueError("Missing WP_SITE (e.g. dareworld.wordpress.com).")
+            raise ValueError("Missing WP_SITE (e.g. dareworld0.wordpress.com).")
         if not self.access_token:
             raise ValueError("Missing WP_ACCESS_TOKEN (WordPress.com OAuth2 Bearer token).")
 
