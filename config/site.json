@@ -1,6 +1,10 @@
 {
-  "site_name": "Dare World",
+  "site_name": "Dare World Radio — Dare Software",
+  "brand_name": "Dare Software",
+  "project_name": "Dare World Radio",
   "author": "Darko Tadić",
+  "contact_email": "dare.tadija@gmail.com",
+  "author_telegram": "https://t.me/Dare988",
   "wordpress_site": "dareworld0.wordpress.com",
   "wordpress_url": "https://dareworld0.wordpress.com",
   "github_owner": "daretadija-code",
@@ -8,8 +12,8 @@
   "default_publish_mode": "draft",
   "official_languages": ["sr", "en"],
   "tagline": {
-    "sr": "Softver, aplikacije i digitalni projekti Darka Tadića.",
-    "en": "Software, applications and digital projects by Darko Tadić."
+    "sr": "Besplatan, otvorenog koda i potpuno pristupačan internet radio-plejer za Windows, Android i Linux — u okviru brenda Dare Software.",
+    "en": "Free, open-source, and fully accessible worldwide internet radio player for Windows, Android, and Linux — part of the Dare Software brand."
   },
   "brand_colors": {
     "background_dark": "#0A1628",
@@ -35,17 +39,17 @@
       }
     },
     {
+      "slug": "linux-aplikacije",
+      "name": {
+        "sr": "Linux aplikacije",
+        "en": "Linux Applications"
+      }
+    },
+    {
       "slug": "audio-i-radio",
       "name": {
         "sr": "Audio i radio",
         "en": "Audio & Radio"
-      }
-    },
-    {
-      "slug": "video-i-multimedija",
-      "name": {
-        "sr": "Video i multimedija",
-        "en": "Video & Multimedia"
       }
     },
     {

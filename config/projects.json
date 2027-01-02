@@ -12,17 +12,26 @@
       "categories": [
         "windows-aplikacije",
         "android-aplikacije",
+        "linux-aplikacije",
         "audio-i-radio",
         "pristupacni-softver",
         "otvoreni-kod"
       ],
+      "verified_stats": {
+        "station_count": 85002,
+        "country_count": 244,
+        "city_count": 3972,
+        "interface_languages": 27,
+        "settings_tabs": 30,
+        "equalizer_presets": 18
+      },
       "short_description": {
-        "sr": "Besplatni internet radio-plejer sa preko 63.000 proverenih radio-stanica iz celog sveta, namenjen svim korisnicima — uključujući slepe i slabovide osobe.",
-        "en": "Free internet radio player with over 63,000 verified live radio stations worldwide, built for every listener — including blind and low-vision users."
+        "sr": "Besplatan internet radio-plejer otvorenog koda sa 85.002 radio-stanice iz 244 države i 3.972 grada za Windows, Android i Linux — potpuno pristupačan za NVDA, JAWS, Windows Narrator, TalkBack i Orca.",
+        "en": "Free, open-source internet radio player with 85,002 radio stations across 244 countries and 3,972 cities for Windows, Android, and Linux — fully accessible with NVDA, JAWS, Windows Narrator, TalkBack, and Orca."
       },
       "long_description": {
-        "sr": "Dare World Radio je brz, pouzdan i potpuno besplatan internet radio-plejer otvorenog koda, bez reklama i bez praćenja korisnika. Osmišljen je za sve ljubitelje radija, a istovremeno donosi vrhunsku pristupačnost za slepe i slabovide korisnike uz NVDA, JAWS, Google TalkBack, režim visokog kontrasta i potpunu navigaciju tastaturom. Poseduje katalog od preko 63.000 stanica iz više od 230 država (uključujući detaljan EX-YU katalog), snimanje i zakazano snimanje emisija (MP3, AAC, OGG, WAV), 10-pojasni ekvilajzer, tajmer za spavanje, radio alarm i podršku za više od 20 jezika.",
-        "en": "Dare World Radio is a fast, reliable, and completely free open-source internet radio player with no ads and no user tracking. Built for all radio listeners, it also provides first-class accessibility for blind and low-vision users with NVDA, JAWS, Google TalkBack, high-contrast mode, and full keyboard navigation. It features a catalog of over 63,000 stations across 230+ countries, live and scheduled recording (MP3, AAC, OGG, WAV), a 10-band equalizer, sleep timer, radio alarm, and support for 20+ languages."
+        "sr": "Dare World Radio je brz, pouzdan i potpuno besplatan internet radio-plejer otvorenog koda (GNU GPL-3.0-only), bez reklama i bez praćenja korisnika, razvijen u okviru brenda Dare Software autora Darka Tadića. Namenjen je svim slušaocima, a posebno je prilagođen slepim i slabovidim osobama uz potpunu navigaciju tastaturom, režim visokog kontrasta i podršku za čitače ekrana NVDA, JAWS, Windows Narrator, Google TalkBack i Orca (AT-SPI2). Ugrađeni offline katalog obuhvata 85.002 radio-stanice iz 244 države i 3.972 grada (uključujući bogat Balkan / Ex-YU katalog), nezavisno i zakazano snimanje radio-programa, 10-pojasni ISO ekvilajzer sa 18 preseta, 30 kartica podešavanja, tajmer za spavanje, radio alarm, automatsko ažuriranje i 27 jezika interfejsa.",
+        "en": "Dare World Radio is a fast, reliable, and completely free open-source (GNU GPL-3.0-only) internet radio player with no ads and no user tracking, developed under the Dare Software brand by Darko Tadić. Built for every listener, it provides first-class accessibility for blind and low-vision users with full keyboard navigation, high-contrast mode, and dedicated support for NVDA, JAWS, Windows Narrator, Google TalkBack, and Orca (AT-SPI2) screen readers. Its built-in offline catalog includes 85,002 radio stations across 244 countries and 3,972 cities (including an extensive Balkan / Ex-YU catalog), independent and scheduled recording, a 10-band ISO equalizer with 18 presets, 30 settings tabs, sleep timer, radio alarm, automatic updates, and 27 interface languages."
       },
       "featured_image": "dare-world-radio-promo.png",
       "icon_image": "dare-world-radio-icon.png",
@@ -33,6 +42,14 @@
           "label": {
             "sr": "Windows (x64)",
             "en": "Windows (x64)"
+          },
+          "requirements": {
+            "sr": "Windows 10 i Windows 11 (64-bit / x64)",
+            "en": "Windows 10 and Windows 11 (64-bit / x64)"
+          },
+          "accessibility": {
+            "sr": "NVDA, JAWS, Windows Narrator, potpuna navigacija tastaturom i režim visokog kontrasta AAA",
+            "en": "NVDA, JAWS, Windows Narrator, full keyboard navigation, and AAA high-contrast mode"
           },
           "repo": "daretadija-code/dare-world-radio",
           "monitor_releases": true,
@@ -54,6 +71,14 @@
               "regex": "(?i)portable.*\\.zip$"
             },
             {
+              "role": "update",
+              "label": {
+                "sr": "Windows paket za ažuriranje (Update ZIP)",
+                "en": "Windows Update Package (Update ZIP)"
+              },
+              "regex": "(?i)update.*\\.zip$"
+            },
+            {
               "role": "checksums",
               "label": {
                 "sr": "SHA-256 kontrolni zbirovi",
@@ -69,6 +94,14 @@
             "sr": "Android (8.0+)",
             "en": "Android (8.0+)"
           },
+          "requirements": {
+            "sr": "Android 8.0 (API 26) do Android 15 (API 35)",
+            "en": "Android 8.0 (API 26) through Android 15 (API 35)"
+          },
+          "accessibility": {
+            "sr": "Google TalkBack, Bluetooth tastatura, velike dodirne kontrole (48 dp) i režim visokog kontrasta",
+            "en": "Google TalkBack, Bluetooth keyboard support, accessible 48dp touch targets, and high-contrast mode"
+          },
           "repo": "daretadija-code/dare-world-radio-android",
           "monitor_releases": true,
           "asset_patterns": [
@@ -76,7 +109,7 @@
               "role": "apk",
               "label": {
                 "sr": "Android instalacioni paket (APK)",
-                "en": "Android Package (APK)"
+                "en": "Android Installer Package (APK)"
               },
               "regex": "(?i)\\.apk$"
             },
@@ -91,113 +124,45 @@
           ]
         },
         {
-          "id": "ios",
-          "label": {
-            "sr": "iOS",
-            "en": "iOS"
-          },
-          "repo": "daretadija-code/dare-world-radio-ios",
-          "monitor_releases": true,
-          "asset_patterns": [
-            {
-              "role": "ipa",
-              "label": {
-                "sr": "iOS paket (IPA)",
-                "en": "iOS Package (IPA)"
-              },
-              "regex": "(?i)\\.ipa$"
-            }
-          ]
-        },
-        {
-          "id": "macos",
-          "label": {
-            "sr": "macOS",
-            "en": "macOS"
-          },
-          "repo": "daretadija-code/dare-world-radio-macos",
-          "monitor_releases": true,
-          "asset_patterns": [
-            {
-              "role": "dmg",
-              "label": {
-                "sr": "macOS instalacija (DMG / PKG)",
-                "en": "macOS Installer (DMG / PKG)"
-              },
-              "regex": "(?i)\\.(dmg|pkg|zip)$"
-            }
-          ]
-        },
-        {
           "id": "linux",
           "label": {
-            "sr": "Linux",
-            "en": "Linux"
+            "sr": "Linux (x86_64)",
+            "en": "Linux (x86_64)"
+          },
+          "requirements": {
+            "sr": "64-bit Linux (x86_64) — Debian, Ubuntu, Linux Mint, Pop!_OS, Fedora, Arch i druge distribucije",
+            "en": "64-bit Linux (x86_64) — Debian, Ubuntu, Linux Mint, Pop!_OS, Fedora, Arch, and other distributions"
+          },
+          "accessibility": {
+            "sr": "Orca čitač ekrana (AT-SPI2 / GTK 4), potpuna navigacija tastaturom i zaštita od sukoba sa Orca prečicama",
+            "en": "Orca screen reader (AT-SPI2 / GTK 4), full keyboard navigation, and built-in Orca shortcut conflict protection"
           },
           "repo": "daretadija-code/dare-world-radio-linux",
           "monitor_releases": true,
           "asset_patterns": [
             {
-              "role": "linux_pkg",
+              "role": "deb",
               "label": {
-                "sr": "Linux paket (AppImage / DEB / tar.gz)",
-                "en": "Linux Package (AppImage / DEB / tar.gz)"
+                "sr": "Debian / Ubuntu / Linux Mint paket (DEB amd64)",
+                "en": "Debian / Ubuntu / Linux Mint Package (DEB amd64)"
               },
-              "regex": "(?i)\\.(appimage|deb|rpm|tar\\.gz)$"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "dare-video-editor",
-      "name": "Dare Video Editor",
-      "slug": {
-        "sr": "dare-video-editor",
-        "en": "en-dare-video-editor"
-      },
-      "status": "planned",
-      "license": "Biće objavljeno uz prvo izdanje / To be announced with first release",
-      "categories": [
-        "windows-aplikacije",
-        "video-i-multimedija",
-        "pristupacni-softver"
-      ],
-      "short_description": {
-        "sr": "Aplikacija za obradu video-zapisa iz Dare World ekosistema — projekat je trenutno u pripremi. Čim prvo stabilno izdanje bude objavljeno na GitHubu, linkovi za preuzimanje će se automatski pojaviti ovde.",
-        "en": "Video editing application from the Dare World ecosystem — currently in preparation. As soon as the first stable release is published on GitHub, download links will appear here automatically."
-      },
-      "long_description": {
-        "sr": "Dare Video Editor je najavljeni softverski projekat Darka Tadića namenjen obradi video-zapisa. Repozitorijum https://github.com/daretadija-code/dare-video-editor je povezan sa sistemom za automatsko praćenje izdanja. Dok prvo javno i stabilno izdanje ne bude zvanično objavljeno na GitHubu, verzije i linkovi za preuzimanje nisu dostupni.",
-        "en": "Dare Video Editor is an upcoming software project by Darko Tadić for video editing. The repository https://github.com/daretadija-code/dare-video-editor is connected to the automated release monitoring system. Until the first public stable release is officially published on GitHub, version numbers and download links are not yet available."
-      },
-      "featured_image": "dare-video-editor-banner.png",
-      "icon_image": "dare-video-editor-banner.png",
-      "platforms": [
-        {
-          "id": "windows",
-          "label": {
-            "sr": "Windows",
-            "en": "Windows"
-          },
-          "repo": "daretadija-code/dare-video-editor",
-          "monitor_releases": true,
-          "asset_patterns": [
+              "regex": "(?i)\\.deb$"
+            },
             {
-              "role": "setup",
+              "role": "appimage",
               "label": {
-                "sr": "Windows instalacija (Setup EXE)",
-                "en": "Windows Installer (Setup EXE)"
+                "sr": "Univerzalni Linux paket (AppImage x86_64)",
+                "en": "Universal Linux Package (AppImage x86_64)"
               },
-              "regex": "(?i)(setup|installer).*\\.(exe|msi)$"
+              "regex": "(?i)\\.appimage$"
             },
             {
               "role": "portable",
               "label": {
-                "sr": "Prenosiva verzija (ZIP)",
-                "en": "Portable Archive (ZIP)"
+                "sr": "Linux prenosiva arhiva (Portable tar.gz)",
+                "en": "Linux Portable Archive (Portable tar.gz)"
               },
-              "regex": "(?i)\\.zip$"
+              "regex": "(?i)portable.*\\.tar\\.gz$"
             },
             {
               "role": "checksums",
@@ -210,6 +175,32 @@
           ]
         }
       ]
+    }
+  ],
+  "ecosystem_projects": [
+    {
+      "name": "Dare Software Center",
+      "repo": "daretadija-code/Dare-Software-Center",
+      "description": {
+        "sr": "Besplatan i potpuno pristupačan (NVDA i JAWS) Windows centar za instalaciju, ažuriranje i deinstalaciju programa (GNU GPL-3.0-only).",
+        "en": "Free and fully accessible (NVDA and JAWS) Windows software center for installing, updating, and uninstalling applications (GNU GPL-3.0-only)."
+      }
+    },
+    {
+      "name": "Dare Media Downloader (Windows)",
+      "repo": "daretadija-code/Dare-Media-Downloader",
+      "description": {
+        "sr": "Besplatan, pristupačan (NVDA/JAWS) i višejezičan Windows alat za preuzimanje medija i podkasta (GNU GPL-3.0-only).",
+        "en": "Free, accessible (NVDA/JAWS), and multilingual Windows media and podcast downloader (GNU GPL-3.0-only)."
+      }
+    },
+    {
+      "name": "Dare Media Downloader (Android)",
+      "repo": "daretadija-code/Dare-Media-Downloader-Android",
+      "description": {
+        "sr": "Besplatna, pristupačna (TalkBack) i višejezična Android aplikacija za preuzimanje medija i podkasta (GNU GPL-3.0-only).",
+        "en": "Free, accessible (TalkBack), and multilingual Android app for downloading media and podcasts (GNU GPL-3.0-only)."
+      }
     }
   ]
 }

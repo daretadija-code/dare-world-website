@@ -1,4 +1,25 @@
 {
   "published": {},
-  "wp_media": {}
+  "wp_media": {
+    "dare-world-radio-icon.png": {
+      "id": 6,
+      "url": "https://dareworld0.wordpress.com/wp-content/uploads/2026/12/dare-world-radio-icon.png"
+    },
+    "dare-world-radio-promo.png": {
+      "id": 7,
+      "url": "https://dareworld0.wordpress.com/wp-content/uploads/2026/12/dare-world-radio-promo.png"
+    },
+    "dare-world-brand-banner.png": {
+      "id": 8,
+      "url": "https://dareworld0.wordpress.com/wp-content/uploads/2026/12/dare-world-brand-banner.jpg"
+    },
+    "dare-world-radio-windows-screen.png": {
+      "id": 9,
+      "url": "https://dareworld0.wordpress.com/wp-content/uploads/2026/12/dare-world-radio-windows-screen.png"
+    },
+    "dare-world-radio-android-screen.png": {
+      "id": 10,
+      "url": "https://dareworld0.wordpress.com/wp-content/uploads/2026/12/dare-world-radio-android-screen.png"
+    }
+  }
 }

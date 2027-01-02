@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """
-Dare World — Main Website & Release Automation Orchestrator
+Dare Software — Dare World Radio Website & Release Automation Orchestrator
 
 Modes:
-  --dry-run         Fetch real GitHub releases and render all pages + release posts locally to build/preview/.
+  --dry-run         Fetch real GitHub releases and render all 14 bilingual pages + release posts to build/preview/.
   --test-wp         Verify WordPress.com OAuth2 connection using WP_SITE and WP_ACCESS_TOKEN.
   --sync-media      Upload local assets from assets/images/ to WordPress.com Media Library.
-  --sync-pages      Create or update all bilingual WordPress.com pages (status controlled by --page-status).
+  --sync-pages      Create or update all 14 bilingual WordPress.com pages (status controlled by --page-status).
   --sync-releases   Check GitHub for new stable releases and create SR + EN posts (default: draft / approval mode).
 """
 
@@ -22,9 +22,10 @@ from typing import Any
 
 from fetch_releases import CONFIG_DIR, ROOT_DIR, fetch_all_projects, load_json
 from render_content import (
-    render_applications_page,
-    render_community_page,
+    render_about_page,
+    render_accessibility_page,
     render_contact_page,
+    render_downloads_page,
     render_home_page,
     render_languages_page,
     render_project_page,
@@ -73,14 +74,17 @@ def generate_all_pages(
     communities_cfg: dict[str, Any],
     languages_cfg: dict[str, Any],
     media_map: dict[str, dict[str, Any]],
+    ecosystem_projects: list[dict[str, Any]] | None = None,
 ) -> list[dict[str, str]]:
     pages: list[dict[str, str]] = []
+    eco = ecosystem_projects or []
     for lang in ("sr", "en"):
         pages.append(render_home_page(site, projects, communities_cfg, media_map, lang))
-        pages.append(render_applications_page(site, projects, lang))
+        pages.append(render_downloads_page(site, projects, lang))
         for proj in projects:
             pages.append(render_project_page(site, proj, media_map, lang))
-        pages.append(render_community_page(site, communities_cfg, lang))
+        pages.append(render_accessibility_page(site, lang))
+        pages.append(render_about_page(site, projects, eco, lang))
         pages.append(render_contact_page(site, projects, communities_cfg, lang))
         pages.append(render_languages_page(site, languages_cfg, lang))
     return pages
@@ -106,8 +110,8 @@ def find_new_releases(
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Dare World Website & Release Automation")
-    parser.add_argument("--dry-run", action="store_true", help="Render pages and release posts to build/preview/")
+    parser = argparse.ArgumentParser(description="Dare World Radio — Website & Release Automation")
+    parser.add_argument("--dry-run", action="store_true", help="Render all pages and release posts to build/preview/")
     parser.add_argument("--test-wp", action="store_true", help="Test WordPress.com OAuth2 connection")
     parser.add_argument("--sync-media", action="store_true", help="Upload images to WordPress.com Media Library")
     parser.add_argument("--sync-pages", action="store_true", help="Sync core bilingual pages to WordPress.com")
@@ -140,28 +144,41 @@ def main() -> int:
         return 0
 
     projects = fetch_all_projects(projects_cfg)
+    ecosystem_projects = projects_cfg.get("ecosystem_projects", [])
     media_map = build_media_map(state)
 
     if args.dry_run:
         PREVIEW_DIR.mkdir(parents=True, exist_ok=True)
-        pages = generate_all_pages(site, projects, communities_cfg, languages_cfg, media_map)
+        pages = generate_all_pages(
+            site,
+            projects,
+            communities_cfg,
+            languages_cfg,
+            media_map,
+            ecosystem_projects=ecosystem_projects,
+        )
         for page in pages:
+            page_lang = "en" if page["slug"] == "en" or page["slug"].startswith("en-") else "sr"
             out = PREVIEW_DIR / f"page-{page['slug']}.html"
             out.write_text(
-                f"<!DOCTYPE html>\n<html lang=\"{'en' if page['slug'].startswith('en-') else 'sr'}\">\n"
-                f"<head><meta charset=\"utf-8\"><title>{page['title']}</title></head>\n"
-                f"<body><h1>{page['title']}</h1>\n{page['content']}\n</body></html>\n",
+                f'<!DOCTYPE html>\n<html lang="{page_lang}">\n'
+                f'<head><meta charset="utf-8"><title>{page["title"]}</title></head>\n'
+                f'<body><main><h1>{page["title"]}</h1>\n{page["content"]}\n</main></body></html>\n',
                 encoding="utf-8",
             )
+        (PREVIEW_DIR / "pages_export.json").write_text(
+            json.dumps(pages, ensure_ascii=False, indent=2) + "\n",
+            encoding="utf-8",
+        )
         new_releases = find_new_releases(projects, state)
         for proj, plat, rel in new_releases:
             for lang in ("sr", "en"):
                 post = render_release_post(site, proj, plat, rel, media_map, lang)
                 out = PREVIEW_DIR / f"post-{post['slug']}.html"
                 out.write_text(
-                    f"<!DOCTYPE html>\n<html lang=\"{lang}\">\n"
-                    f"<head><meta charset=\"utf-8\"><title>{post['title']}</title></head>\n"
-                    f"<body><h1>{post['title']}</h1>\n{post['content']}\n</body></html>\n",
+                    f'<!DOCTYPE html>\n<html lang="{lang}">\n'
+                    f'<head><meta charset="utf-8"><title>{post["title"]}</title></head>\n'
+                    f'<body><main><h1>{post["title"]}</h1>\n{post["content"]}\n</main></body></html>\n',
                     encoding="utf-8",
                 )
         print(f"Dry-run complete: rendered {len(pages)} pages and {len(new_releases) * 2} release posts to {PREVIEW_DIR}")
@@ -188,7 +205,14 @@ def main() -> int:
         media_map = build_media_map(state)
 
     if args.sync_pages:
-        pages = generate_all_pages(site, projects, communities_cfg, languages_cfg, media_map)
+        pages = generate_all_pages(
+            site,
+            projects,
+            communities_cfg,
+            languages_cfg,
+            media_map,
+            ecosystem_projects=ecosystem_projects,
+        )
         for page in pages:
             res = wp.upsert_page(
                 slug=page["slug"],
